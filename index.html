@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A Little Letter For You ♡</title>
+<style>
+  :root { --ink:#080b18; --blue:#243b8a; --blue2:#4264d8; --paper:#fffdf8; --muted:#aeb9e9; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; overflow-x:hidden; color:#fff; font-family:Georgia, 'Times New Roman', serif;
+    background:radial-gradient(circle at 50% 25%, #263b83 0, #111a3d 38%, #070a16 78%); }
+  .stars { position:fixed; inset:0; pointer-events:none; opacity:.6; background-image:radial-gradient(2px 2px at 12% 22%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 77% 18%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 88% 73%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 26% 82%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 55% 9%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 42% 66%,#fff 50%,transparent 60%); }
+  main { width:min(92vw,720px); padding:36px 18px 48px; text-align:center; position:relative; z-index:1; }
+  .eyebrow { color:#cbd5ff; letter-spacing:.22em; text-transform:uppercase; font:11px/1.5 Arial,sans-serif; }
+  h1 { font-size:clamp(28px,5vw,44px); font-weight:normal; margin:12px 0 8px; }
+  .sub { color:#d5dcff; font:14px Arial,sans-serif; margin:0 0 34px; }
+  .scene { width:min(390px,86vw); height:260px; margin:0 auto 26px; perspective:1000px; position:relative; }
+  .envelope { position:absolute; inset:35px 0 0; cursor:pointer; filter:drop-shadow(0 22px 25px #0008); }
+  .back { position:absolute; inset:0; background:#dce3ff; border-radius:8px; }
+  .letter-peek { position:absolute; width:88%; height:190px; left:6%; bottom:12px; background:var(--paper); color:#24305e; border-radius:5px; transition:transform 1s cubic-bezier(.2,.8,.2,1); padding:20px; font:italic 17px Georgia,serif; }
+  .front { position:absolute; inset:0; background:linear-gradient(145deg,#4264d8,#263d99); clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%); border-radius:0 0 8px 8px; }
+  .flap { position:absolute; inset:0 0 auto; height:62%; background:linear-gradient(150deg,#aebfff,#e5eaff); clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top; transform:rotateX(0); transition:transform .85s ease; z-index:4; backface-visibility:hidden; }
+  .seal { position:absolute; z-index:5; left:50%; top:54%; transform:translate(-50%,-50%); width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#f8f2e8;color:#29439e;font-size:25px;box-shadow:0 4px 12px #10194355; transition:opacity .3s; }
+  .envelope.open .flap { transform:rotateX(180deg); z-index:0; }
+  .envelope.open .seal { opacity:0; }
+  .envelope.open .letter-peek { transform:translateY(-145px); transition-delay:.45s; }
+  .hint { color:#d5dcff; font:12px Arial,sans-serif; letter-spacing:.08em; }
+  button { border:1px solid #aebfff; color:#fff; background:#ffffff12; border-radius:999px; padding:13px 24px; font:13px Arial,sans-serif; letter-spacing:.08em; cursor:pointer; transition:.2s; }
+  button:hover { background:#ffffff24; transform:translateY(-2px); }
+  .letter { display:none; text-align:left; margin:28px auto 0; max-width:650px; padding:clamp(24px,5vw,42px); color:#20294d; background:var(--paper); border-radius:8px; box-shadow:0 24px 70px #0007; animation:rise .8s ease both; }
+  .letter.show { display:block; }
+  @keyframes rise { from { opacity:0; transform:translateY(24px) scale(.98); } to { opacity:1; transform:none; } }
+  .letter h2 { text-align:center; font-size:25px; font-weight:normal; margin:0 0 22px; color:#263d99; }
+  .code-intro { font:14px/1.7 Arial,sans-serif; color:#343b52; margin:0 0 14px; }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:0; padding:20px; border-radius:6px; background:#f0f2fa; color:#18234f; font:13px/1.75 'Courier New',monospace; }
+  .closing { text-align:center; color:#29439e; font-style:italic; font-size:18px; margin:22px 0 0; }
+  .tiny { margin-top:18px; color:#b9c5ff; font:11px Arial,sans-serif; }
+  @media(max-width:420px){ .scene{height:235px}.letter-peek{height:170px}.envelope.open .letter-peek{transform:translateY(-125px)} pre{font-size:11px;padding:14px} }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main>
+  <div class="eyebrow">sealed with all my love</div>
+  <h1>A little letter for you ♡</h1>
+  <p class="sub">Someone has left a tiny piece of their heart for you.</p>
+  <div class="scene">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the envelope">
+      <div class="back"></div>
+      <div class="letter-peek">For my favourite person ♡</div>
+      <div class="front"></div>
+      <div class="flap"></div>
+      <div class="seal">♥</div>
+    </div>
+  </div>
+  <p class="hint" id="hint">TAP THE ENVELOPE TO OPEN</p>
+  <button id="openBtn" type="button">OPEN MY LETTER</button>
+
+  <article class="letter" id="letter">
+    <h2>Strings — multiline string example ♡</h2>
+    <p class="code-intro">In order to use a multiline string, we use three double quotes.</p>
+    <pre>String jason = """
+{
+GOOD MORNINGGGGGGGGG EN UYIRIN AZHAGAAAAAANA PONDATTIIIIII!
+
+Oru naal kaalaila namma rendu perum pakkathula enthichu, nee enna paathu sirichu, naan unna tight-ah hug panni, "En pondatti innikum ivlo azhaga irrikiyaeeeeeeeeee!" nu sollanum diii. Namma life-la ippadi neraya kaalaiyum, neraya sirippum, neraya memories-um irukkanum!
+
+Unakku theriyumaa maa? Naan unna love panradhu inniku mattum illa. Namma life-la varra ovvoru naalum pudhusa unna love panna aasai padren. Unna choose pannadhu en manasoda azhagana decision di!
+
+HAVE A BEAUTIFUL DAYYYYY EN THANGA MAYILLLLL!
+
+I LOVEEEEEEEE YOUUUUUUU SOOOOOOO MUCHHHHHH EN KANNUUUUU! UMMAHHHHHH!
+}
+""";</pre>
+    <p class="closing">Every line is a little reminder that I love you. ♡</p>
+  </article>
+  <p class="tiny">made just for you · with love, always</p>
+</main>
+<script>
+  const envelope = document.getElementById('envelope');
+  const letter = document.getElementById('letter');
+  const hint = document.getElementById('hint');
+  const button = document.getElementById('openBtn');
+  let opened = false;
+  function openLetter(){
+    if(opened) return;
+    opened = true;
+    envelope.classList.add('open');
+    hint.textContent = 'A LITTLE LOVE, JUST FOR YOU';
+    button.textContent = 'YOUR LETTER IS OPEN ♡';
+    button.disabled = true;
+    window.setTimeout(() => letter.classList.add('show'), 850);
+    window.setTimeout(() => letter.scrollIntoView({behavior:'smooth', block:'start'}), 1000);
+  }
+  envelope.addEventListener('click', openLetter);
+  envelope.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLetter(); } });
+  button.addEventListener('click', openLetter);
+</script>
+</body>
+</html>
